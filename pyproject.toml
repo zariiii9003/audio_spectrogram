@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools==82.*", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "audio-spectrogram"
+description = "Audio spectrogram app based on PySide6"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numba>=0.65.0",
+    "numpy>=2.4.4",
+    "platformdirs>=4.9.4",
+    "pyqtgraph>=0.14.0",
+    "pyside6>=6.11.0",
+    "rocket-fft>=0.3.1",
+]
+dynamic = ["version"]
+
+[dependency-groups]
+lint = [
+    "mypy==1.20.*",
+    "ruff==0.15.*",
+]
+
+[project.scripts]
+audio_spectrogram_c = "audio_spectrogram.__main__:main"
+
+[project.gui-scripts]
+audio_spectrogram = "audio_spectrogram.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools_scm]
+# can be empty if no extra settings are needed, presense enables setuptools-scm
+
+[tool.ruff]
+line-length = 105
+lint.select = ["ALL"]
+lint.ignore = [
+    "COM812",  # missing-trailing-comma
+    "D"        # pydocstyle
+    # "D203",    # incorrect-blank-line-before-class
+    # "D213",    # multi-line-summary-second-line
+]
+lint.isort.known-first-party = ["audio_spectrogram"]
