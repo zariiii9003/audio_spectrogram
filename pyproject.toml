@@ -41,6 +41,10 @@ audio-spectrogram-console = "audio_spectrogram.__main__:main"
 [project.gui-scripts]
 audio-spectrogram = "audio_spectrogram.__main__:main"
 
+[project.urls]
+Issues = "https://github.com/zariiii9003/audio_spectrogram/issues"
+Source = "https://github.com/zariiii9003/audio_spectrogram"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
