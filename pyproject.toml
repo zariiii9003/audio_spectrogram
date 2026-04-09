@@ -5,8 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "audio-spectrogram"
 description = "Audio spectrogram app based on PySide6"
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "Artur Drogunow", email = "Artur.Drogunow@zf.com" }]
 readme = "README.md"
 requires-python = ">=3.12"
+keywords = ["Audio", "Microphone", "FFT", "STFT", "Spectrogram", "Sonogram"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+]
 dependencies = [
     "numba==0.65.*",
     "numpy==2.4.*",

@@ -1,3 +1,6 @@
+# Copyright 2026 - 2026, Artur Drogunow and the Audio-Spectrogram contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 from PySide6.QtCore import QEventLoop, QObject
 
 from audio_spectrogram import LOGGER
