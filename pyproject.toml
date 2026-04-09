@@ -45,3 +45,10 @@ lint.ignore = [
     # "D213",    # multi-line-summary-second-line
 ]
 lint.isort.known-first-party = ["audio_spectrogram"]
+
+[[tool.mypy.overrides]]
+module = [
+    "pyqtgraph.*",
+    "numba.*",
+]
+ignore_missing_imports = true
