@@ -28,7 +28,7 @@ class MainWindow(QMainWindow):
 
     def _setup_widgets(self) -> None:
         title = (
-            f"{APP_TITLE} {__version__}"
+            f"{APP_TITLE} {__version__} "
             f"(Python {sys.version_info[0]}.{sys.version_info[1]}.{sys.version_info[2]})"
         )
         self.setWindowTitle(title)
