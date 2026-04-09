@@ -7,7 +7,7 @@
 
 *Audio Spectrogram* is a small python GUI application to analyze the frequency content of your microphone input.
 
-<img src="doc/GUI.png" width="683" alt="GUI Screenshot" />
+<img src="https://raw.githubusercontent.com/zariiii9003/audio_spectrogram/refs/heads/master/doc/GUI.png" width="683" alt="GUI Screenshot" />
 
 ## Usage
 
