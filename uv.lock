@@ -22,12 +22,12 @@ lint = [
 
 [package.metadata]
 requires-dist = [
-    { name = "numba", specifier = ">=0.65.0" },
-    { name = "numpy", specifier = ">=2.4.4" },
-    { name = "platformdirs", specifier = ">=4.9.4" },
-    { name = "pyqtgraph", specifier = ">=0.14.0" },
-    { name = "pyside6", specifier = ">=6.11.0" },
-    { name = "rocket-fft", specifier = ">=0.3.1" },
+    { name = "numba", specifier = "==0.65.*" },
+    { name = "numpy", specifier = "==2.4.*" },
+    { name = "platformdirs", specifier = "==4.9.*" },
+    { name = "pyqtgraph", specifier = "==0.14.*" },
+    { name = "pyside6", specifier = "==6.11.*" },
+    { name = "rocket-fft", specifier = "==0.3.*" },
 ]
 
 [package.metadata.requires-dev]
