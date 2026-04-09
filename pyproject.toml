@@ -36,10 +36,10 @@ lint = [
 ]
 
 [project.scripts]
-audio_spectrogram_c = "audio_spectrogram.__main__:main"
+audio-spectrogram-console = "audio_spectrogram.__main__:main"
 
 [project.gui-scripts]
-audio_spectrogram = "audio_spectrogram.__main__:main"
+audio-spectrogram = "audio_spectrogram.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
