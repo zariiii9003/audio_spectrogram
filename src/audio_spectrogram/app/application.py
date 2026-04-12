@@ -35,6 +35,7 @@ class Application(QObject):
     def on_capture_start(self, settings: Settings) -> None:
         LOGGER.info("%s.%s(%s)", self.__class__.__name__, self.on_capture_start.__name__, settings)
         self.plot_handler.start(
+            recorded_length=settings.recorded_length_s,
             sample_rate=settings.sample_rate,
             window_size=settings.window_size,
             hop_size=settings.hop_size,

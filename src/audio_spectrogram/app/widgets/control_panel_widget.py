@@ -11,6 +11,9 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QPushButton,
+    QSizePolicy,
+    QSpacerItem,
+    QSpinBox,
     QVBoxLayout,
 )
 
@@ -28,6 +31,7 @@ class ControlPanelWidget(QGroupBox):
         self.device_cb = ComboBoxWithSignal()
         self.sample_rate_cb = ComboBoxWithSignal()
         self.window_size_sb = PowerOfTwoSpinBox()
+        self.recorded_length_sb = QSpinBox(minimum=1, value=20)
         self.overlap_cb = QComboBox()
         self.start_btn = QPushButton("Start")
         self.stop_btn = QPushButton("Stop")
@@ -61,16 +65,20 @@ class ControlPanelWidget(QGroupBox):
         hbox1 = QHBoxLayout()
         hbox1.addWidget(QLabel("Capture device"), 0)
         hbox1.addWidget(self.device_cb, 1)
-        hbox1.addWidget(QLabel("Sample rate"), 0)
+        hbox1.addWidget(QLabel("Sample rate [Hz]"), 0)
         hbox1.addWidget(self.sample_rate_cb, 0)
         vbox.addLayout(hbox1)
 
         hbox2 = QHBoxLayout()
+        hbox2.addWidget(QLabel("Recording length [s]"), 0)
+        hbox2.addWidget(self.recorded_length_sb, 0)
         hbox2.addWidget(QLabel("FFT window size"), 0)
         hbox2.addWidget(self.window_size_sb, 0)
         hbox2.addWidget(QLabel("Overlap"), 0)
         hbox2.addWidget(self.overlap_cb, 0)
-        hbox2.addStretch(1)
+        hbox2.addSpacerItem(
+            QSpacerItem(50, 0, hData=QSizePolicy.Policy.MinimumExpanding, vData=QSizePolicy.Policy.Fixed)
+        )
         hbox2.addWidget(self.start_btn, 0)
         hbox2.addWidget(self.stop_btn, 0)
         vbox.addLayout(hbox2)
@@ -114,10 +122,14 @@ class ControlPanelWidget(QGroupBox):
     def set_state(self, *, connected: bool) -> None:
         self.device_cb.setEnabled(not connected)
         self.sample_rate_cb.setEnabled(not connected)
+        self.recorded_length_sb.setEnabled(not connected)
         self.window_size_sb.setEnabled(not connected)
         self.overlap_cb.setEnabled(not connected)
         self.start_btn.setEnabled(not connected)
         self.stop_btn.setEnabled(connected)
+
+    def recorded_length(self) -> int:
+        return self.recorded_length_sb.value()
 
     def sample_rate(self) -> int:
         return int(self.sample_rate_cb.currentText())

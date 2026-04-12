@@ -17,7 +17,6 @@ class PlotHandler(QObject):
 
         # variables
         self.configured = False
-        self.recording_duration: float = 20.0  # seconds
         self.time_plot_length: int = 1
         self.time_plot_x: npt.NDArray[np.float32] = np.zeros(self.time_plot_length).astype(np.float32)
         self.time_plot_y: npt.NDArray[np.float32] = np.zeros(self.time_plot_length).astype(np.float32)
@@ -40,20 +39,19 @@ class PlotHandler(QObject):
     def _connect_signals(self) -> None:
         pass
 
-    def start(self, sample_rate: int, window_size: int, hop_size: int) -> None:
+    def start(self, recorded_length: int, sample_rate: int, window_size: int, hop_size: int) -> None:
         LOGGER.info(
-            "%s.%s(sample_rate=%d, window_size=%d, hop_size=%d)",
+            "%s.%s(recorded_length=%d, sample_rate=%d, window_size=%d, hop_size=%d)",
             self.__class__.__name__,
             self.start.__name__,
+            recorded_length,
             sample_rate,
             window_size,
             hop_size,
         )
         # configure timeseries
-        self.time_plot_length = round(self.recording_duration * sample_rate)
-        self.time_plot_x = np.linspace(-self.recording_duration, 0, self.time_plot_length).astype(
-            np.float32
-        )
+        self.time_plot_length = recorded_length * sample_rate
+        self.time_plot_x = np.linspace(-recorded_length, 0, self.time_plot_length).astype(np.float32)
         self.time_plot_y = np.zeros(self.time_plot_length).astype(np.float32)
         self.plot_widget.time_plot_item.setData(x=self.time_plot_x, y=self.time_plot_y)
         self.plot_widget.time_plot.setXRange(-0.1, 0)
@@ -62,13 +60,13 @@ class PlotHandler(QObject):
         self.spec_plot_data = SpectrogramData(
             window_size=window_size,
             hop_size=hop_size,
-            frame_count=round(self.recording_duration * sample_rate / hop_size),
+            frame_count=round(recorded_length * sample_rate / hop_size),
         )
         self.plot_widget.spec_plot_item.setImage(self.spec_plot_data.image, autoLevels=False)
         self.plot_widget.spec_plot_item.setRect(
-            -self.recording_duration,
+            -recorded_length,
             0,
-            self.recording_duration,
+            recorded_length,
             sample_rate / 2,
         )
         self.plot_widget.spec_plot.setYRange(0, sample_rate / 2)
