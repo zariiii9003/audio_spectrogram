@@ -15,6 +15,7 @@ from .widgets.control_panel_widget import ControlPanelWidget
 
 @dataclass
 class Settings:
+    recorded_length_s: int  # seconds
     sample_rate: int
     window_size: int
     hop_size: int
@@ -114,6 +115,7 @@ class ControlPanelHandler(QObject):
             self.control_panel_widget.set_state(connected=True)
             self.start.emit(
                 Settings(
+                    recorded_length_s=self.control_panel_widget.recorded_length(),
                     sample_rate=sample_rate,
                     window_size=self.control_panel_widget.window_size(),
                     hop_size=self.control_panel_widget.hop_size(),
