@@ -22,7 +22,7 @@ classifiers = [
 dependencies = [
     "numba==0.65.*",
     "numpy==2.4.*",
-    "platformdirs==4.9.*",
+    "platformdirs>=4.9,<4.11",
     "pyqtgraph==0.14.*",
     "pyside6==6.11.*",
     "rocket-fft==0.3.*",
@@ -31,7 +31,7 @@ dynamic = ["version"]
 
 [dependency-groups]
 lint = [
-    "mypy==1.20.*",
+    "mypy>=1.20,<2.2",
     "ruff==0.15.*",
 ]
 
